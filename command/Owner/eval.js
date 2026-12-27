@@ -112,7 +112,7 @@ module.exports = {
           break;
       }
       evaledEmbed = new Discord.EmbedBuilder()
-        .setColor(interaction.guild.me.displayColor)
+        .setColor(interaction.guild.members.me.displayColor)
         .setDescription(`\`\`\`js\n${evaled[page]}\n\`\`\``);
       await mainMessage.edit({
         embeds: [evaledEmbed],
