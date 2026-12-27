@@ -14,7 +14,7 @@ module.exports = {
       items.operator_skill[
         Math.floor(Math.random() * items.operator_skill.length)
       ];
-    const slots = shuffle(items.scorestreak);
+    const slots = shuffle([...items.scorestreak]);
     const slot_1 = slots.next().value,
       slot_2 = slots.next().value,
       slot_3 = slots.next().value;
