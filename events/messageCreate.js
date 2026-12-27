@@ -22,7 +22,7 @@ client.on("messageCreate", async message => {
         },
         {
           name: ":link: **Invite Me**",
-          value: `[Click Here](${Utils.inviteLink(client)})`,
+          value: `[Click Here](${Utils.inviteLink(client.user.id)})`,
           inline: true,
         },
         {
