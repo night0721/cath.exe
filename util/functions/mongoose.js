@@ -1,10 +1,19 @@
 const mongoose = require("mongoose");
-const { GooseCache } = require("goosecache");
-const cachegoose = new GooseCache(mongoose, {
-  engine: "memory",
-});
 const u = require("../../models/users");
 const g = require("../../models/guilds");
+
+// Keep guilds and users in memory for 2 minutes to avoid a query per message
+const cache = new Map();
+async function cached(key, query) {
+  if (cache.has(key)) return cache.get(key);
+  const result = await query();
+  if (result) {
+    cache.set(key, result);
+    setTimeout(() => cache.delete(key), 120 * 1000).unref();
+  }
+  return result;
+}
+
 module.exports = {
   /**
    * @param {String} URI - Mongo Connection URI
@@ -21,7 +30,9 @@ module.exports = {
    */
   async getGuild(ID) {
     if (!ID) throw new Error("Guild ID?");
-    const guild = await g.findOne({ Guild: ID }).lean().cache(120);
+    const guild = await cached(`guild:${ID}`, () =>
+      g.findOne({ Guild: ID }).lean()
+    );
     if (!guild) {
       const gg = new g({ Guild: ID });
       const { Guild, Prefix, Premium, Category, Commands, Tips } = gg;
@@ -56,7 +67,9 @@ module.exports = {
    */
   async getUser(ID) {
     if (!ID) throw new Error("User ID?");
-    const user = await u.findOne({ User: ID }).lean().cache(120);
+    const user = await cached(`user:${ID}`, () =>
+      u.findOne({ User: ID }).lean()
+    );
     if (!user) {
       const ss = new u({ User: ID });
       const {
@@ -113,7 +126,7 @@ module.exports = {
         user.Blacklist_Reason = null;
       }
       await sus.save().catch(error => console.log(error));
-      cachegoose.clearCache();
+      cache.clear();
       return { Reason };
     } else {
       if (Toggle == true) {
@@ -124,7 +137,7 @@ module.exports = {
         user.Blacklist_Reason = null;
       }
       await user.save().catch(error => console.log(error));
-      cachegoose.clearCache();
+      cache.clear();
       return { Reason };
     }
   },
@@ -148,7 +161,7 @@ module.exports = {
         user.Tier = 0;
       }
       await sus.save().catch(error => console.log(error));
-      cachegoose.clearCache();
+      cache.clear();
       return { Tier };
     } else {
       if (Toggle == "true") {
@@ -159,7 +172,7 @@ module.exports = {
         user.Tier = 0;
       }
       await user.save().catch(error => console.log(error));
-      cachegoose.clearCache();
+      cache.clear();
       return { Tier };
     }
   },
@@ -207,7 +220,7 @@ module.exports = {
       guild.Premium = false;
     }
     await guild.save().catch(error => console.log(error));
-    cachegoose.clearCache();
+    cache.clear();
     return;
   },
   /**
@@ -230,7 +243,7 @@ module.exports = {
         data.PremiumServers.splice(index, 1);
         data.save();
       }
-      cachegoose.clearCache();
+      cache.clear();
       return { User };
     });
   },
@@ -261,7 +274,7 @@ module.exports = {
       await db.Commands.push(Name);
       await db.save().catch(e => console.log(e));
     }
-    cachegoose.clearCache();
+    cache.clear();
     return { Name };
   },
   /**
@@ -291,7 +304,7 @@ module.exports = {
       await db.Commands.splice(index, 1);
       await db.save().catch(e => console.log(e));
     }
-    cachegoose.clearCache();
+    cache.clear();
     return true;
   },
   /**
@@ -317,7 +330,7 @@ module.exports = {
       guild.Tips = false;
     }
     await guild.save().catch(error => console.log(error));
-    cachegoose.clearCache();
+    cache.clear();
     return;
   },
 };
