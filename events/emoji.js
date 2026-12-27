@@ -1,5 +1,6 @@
 const client = require("../");
 client.on("messageCreate", async message => {
+  if (!message.guild) return;
   function Check(str) {
     if (
       client.emojis.cache.find(emoji => emoji.name === str) ||
@@ -18,33 +19,18 @@ client.on("messageCreate", async message => {
       try {
         if (message.author.bot) return;
         const webhooks = await channel.fetchWebhooks();
-        const webhook = webhooks.first();
-        if (webhook === undefined || null || !webhook) {
-          channel
-            .createWebhook(client.user.username, {
-              avatar: client.user.displayAvatarURL({ dynamic: true }),
-            })
-            .then(async w => {
-              const emoji =
-                client.emojis.cache.find(e => e.name == EmojiName).id ||
-                message.guild.emojis.cache.find(e => e.name === EmojiName).id;
+        const webhook =
+          webhooks.find(w => w.token) ||
+          (await channel.createWebhook({
+            name: client.user.username,
+            avatar: client.user.displayAvatarURL({ extension: "png" }),
+          }));
+        const emoji = client.emojis.cache.find(e => e.name === EmojiName);
 
-              await w.send(`${client.emojis.cache.get(emoji)}`, {
-                username: message.member.displayName
-                  ? message.member.displayName
-                  : message.author.username,
-                avatarURL: message.author.displayAvatarURL({ dynamic: true }),
-              });
-              message.delete();
-            });
-        }
-        const emoji =
-          client.emojis.cache.find(e => e.name == EmojiName).id ||
-          message.guild.emojis.cache.find(e => e.name === EmojiName).id;
-
-        await webhook.send(client.emojis.cache.get(emoji), {
+        await webhook.send({
+          content: `${emoji}`,
           username: message.author.username,
-          avatarURL: message.author.displayAvatarURL({ dynamic: true }),
+          avatarURL: message.author.displayAvatarURL(),
         });
         message.delete();
       } catch (e) {
