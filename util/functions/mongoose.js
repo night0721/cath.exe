@@ -116,11 +116,11 @@ module.exports = {
     if (!user) {
       const sus = new u({ User: ID });
       if (Toggle == true) {
-        user.Blacklist = true;
-        user.Blacklist_Reason = Reason;
+        sus.Blacklist = true;
+        sus.Blacklist_Reason = Reason;
       } else {
-        user.Blacklist = false;
-        user.Blacklist_Reason = null;
+        sus.Blacklist = false;
+        sus.Blacklist_Reason = null;
       }
       await sus.save().catch(error => console.log(error));
       cache.clear();
@@ -151,11 +151,11 @@ module.exports = {
     if (!user) {
       const sus = new u({ User: ID });
       if (Toggle == "true") {
-        user.Premium = true;
-        user.Tier = Tier;
+        sus.Premium = true;
+        sus.Tier = Tier;
       } else {
-        user.Premium = false;
-        user.Tier = 0;
+        sus.Premium = false;
+        sus.Tier = 0;
       }
       await sus.save().catch(error => console.log(error));
       cache.clear();
@@ -205,9 +205,9 @@ module.exports = {
     if (!guild) {
       const newU = new g({ Guild: ID });
       if (Toggle == "true") {
-        guild.Premium = true;
+        newU.Premium = true;
       } else {
-        guild.Premium = false;
+        newU.Premium = false;
       }
       await newU.save().catch(error => console.log(error));
       return;
@@ -311,9 +311,9 @@ module.exports = {
     if (!guild) {
       const newU = new g({ Guild: ID });
       if (Toggle == "true") {
-        guild.Tips = true;
+        newU.Tips = true;
       } else {
-        guild.Tips = false;
+        newU.Tips = false;
       }
       await newU.save().catch(error => console.log(error));
       return;
