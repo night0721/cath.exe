@@ -1,4 +1,4 @@
 const client = require("..");
-client.on("ready", async () => {
+client.on("clientReady", async () => {
   console.log(`${client.user.username} ✅`);
 });

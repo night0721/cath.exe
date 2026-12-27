@@ -33,7 +33,7 @@ module.exports = async client => {
     if (file.UserPerms) file.defaultMemberPermissions = file.UserPerms;
     ownercmds.push(file);
   });
-  client.on("ready", async () => {
+  client.on("clientReady", async () => {
     await client.guilds.cache.get("840225563193114624").commands.set(ownercmds);
     await client.application.commands.set(cmds);
   });
