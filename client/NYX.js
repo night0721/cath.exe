@@ -7,7 +7,7 @@ const {
 } = require("discord.js");
 const config = require("../config");
 const mongoose = require("mongoose");
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 class NYX extends Client {
   /**

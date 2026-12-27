@@ -20,10 +20,7 @@ module.exports = {
    */
   async connect(URI) {
     if (!URI) throw new Error("Please provide a Mongoose URI");
-    return mongoose.connect(URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+    return mongoose.connect(URI);
   },
   /**
    * @param {String} ID - Guild ID
