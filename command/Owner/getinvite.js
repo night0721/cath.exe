@@ -1,3 +1,4 @@
+const { ChannelType, PermissionFlagsBits } = require("discord.js");
 module.exports = {
   name: "getinvite",
   category: "Owner",
@@ -21,11 +22,13 @@ module.exports = {
     if (guild) {
       const tChannel = guild.channels.cache.find(
         ch =>
-          ch.type == "GUILD_TEXT" &&
-          ch.permissionsFor(ch.guild.me).has("CREATE_INSTANT_INVITE")
+          ch.type === ChannelType.GuildText &&
+          ch
+            .permissionsFor(guild.members.me)
+            .has(PermissionFlagsBits.CreateInstantInvite)
       );
       if (!tChannel) {
-        interaction.followUp({
+        return interaction.followUp({
           content: `\`${args.join(
             " "
           )}\` - Bot can't get invite since it doesn't get enough permission`,
