@@ -4,8 +4,8 @@ const utils = require("../util/functions/function");
 const { EmbedBuilder } = require("discord.js");
 client.on("interactionCreate", async interaction => {
   if (!interaction.guild) return;
-  if (interaction.isCommand()) {
-    await interaction.deferReply({ ephemeral: false }).catch(() => {});
+  if (interaction.isChatInputCommand()) {
+    await interaction.deferReply().catch(() => {});
     const cmd = client.slashCommands.get(interaction.commandName);
     if (!cmd) return;
     const args = [];
@@ -137,15 +137,15 @@ client.on("interactionCreate", async interaction => {
     }
   }
   if (interaction.isContextMenuCommand()) {
-    await interaction.deferReply({ ephemeral: false });
+    await interaction.deferReply();
     const command = client.slashCommands.get(interaction.commandName);
     if (command) command.run(client, interaction);
   }
 });
 client.on("interactionCreate", async interaction => {
   if (!interaction.guild) return;
-  if (interaction.isCommand()) {
-    await interaction.deferReply({ ephemeral: false }).catch(() => {});
+  if (interaction.isChatInputCommand()) {
+    await interaction.deferReply().catch(() => {});
     const ownercmd = client.hide.get(interaction.commandName);
     if (!ownercmd) return;
     if (!client.owners.includes(interaction.user.id)) {
