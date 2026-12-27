@@ -225,10 +225,10 @@ module.exports = {
       **Prefix**: ${data.Guild.Prefix ? data.Guild.Prefix : "C."}
       **Tips**: ${data.Guild.Tips ? "Enable" : "Disabled"}
       **Disabled Commands**: ${
-        data.Guild.Commands.length ? data.Guilds.Commands.join(",") : "None"
+        data.Guild.Commands.length ? data.Guild.Commands.join(",") : "None"
       }
       **Disabled Categories**: ${
-        data.Guild.Category.length ? data.Guilds.Category.join(",") : "None"
+        data.Guild.Category.length ? data.Guild.Category.join(",") : "None"
       }
       `;
       const embed = new EmbedBuilder()
