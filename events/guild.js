@@ -14,10 +14,10 @@ client.on("guildCreate", guild => {
         })
         .setFooter({
           text: `${client.user.username} Currently in ${client.guilds.cache.size} servers`,
-          iconURL: client.user.displayAvatarURL({ dynamic: true }),
+          iconURL: client.user.displayAvatarURL(),
         })
         .setTimestamp()
-        .setThumbnail(guild.iconURL({ dynamic: true }))
+        .setThumbnail(guild.iconURL())
         .setColor("Green"),
     ],
   });
@@ -42,10 +42,10 @@ client.on("guildDelete", async guild => {
         })
         .setFooter({
           text: `${client.user.username} Currently in ${client.guilds.cache.size} servers`,
-          iconURL: client.user.displayAvatarURL({ dynamic: true }),
+          iconURL: client.user.displayAvatarURL(),
         })
         .setTimestamp()
-        .setThumbnail(guild.iconURL({ dynamic: true }))
+        .setThumbnail(guild.iconURL())
         .setColor("Red"),
     ],
   });

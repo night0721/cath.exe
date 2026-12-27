@@ -28,20 +28,19 @@ module.exports = {
     const embed = new EmbedBuilder()
       .setAuthor({
         name: member.user.tag,
-        iconURL: member.user.displayAvatarURL({ dynamic: true, size: 1024 }),
+        iconURL: member.user.displayAvatarURL({ size: 1024 }),
       })
       .setColor(client.color)
       .setTitle(`${member.user.username}'s Avatar`)
       .setImage(
         member.user.displayAvatarURL({
           size: 2048,
-          dynamic: true,
-          format: "png",
+          extension: "png",
         })
       )
       .setFooter({
         text: `Made by ${client.author}`,
-        iconURL: client.user.displayAvatarURL({ dynamic: true }),
+        iconURL: client.user.displayAvatarURL(),
       })
       .setURL(client.web)
       .setTimestamp();

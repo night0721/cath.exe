@@ -56,7 +56,7 @@ module.exports = {
         .setTimestamp()
         .setAuthor({
           name: `Evaled by ${interaction.user.tag}`,
-          iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+          iconURL: interaction.user.displayAvatarURL(),
         });
     const mainMessage = await interaction.channel.send({
       embeds: [evaledEmbed],

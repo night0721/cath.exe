@@ -50,7 +50,7 @@ module.exports = {
                 .setTimestamp()
                 .setAuthor({
                   name: interaction.user.tag,
-                  iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+                  iconURL: interaction.user.displayAvatarURL(),
                 }),
             ],
           });
@@ -65,7 +65,7 @@ module.exports = {
                   **>Server Member Count**: \n${interaction.guild.memberCount}`,
                 })
                 .setTimestamp()
-                .setThumbnail(interaction.guild.iconURL({ dynamic: true }))
+                .setThumbnail(interaction.guild.iconURL())
                 .setColor("Green"),
             ],
           });
@@ -99,7 +99,7 @@ module.exports = {
                 .setTimestamp()
                 .setAuthor({
                   name: interaction.user.tag,
-                  iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+                  iconURL: interaction.user.displayAvatarURL(),
                 }),
             ],
           });
@@ -114,7 +114,7 @@ module.exports = {
                   **>Server Member Count**: \n${interaction.guild.memberCount}`,
                 })
                 .setTimestamp()
-                .setThumbnail(interaction.guild.iconURL({ dynamic: true }))
+                .setThumbnail(interaction.guild.iconURL())
                 .setColor("Red"),
             ],
           });

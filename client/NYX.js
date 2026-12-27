@@ -86,7 +86,7 @@ class NYX extends Client {
       .setTimestamp()
       .setFooter({
         text: `Made by ${this.author}`,
-        iconURL: this.user.displayAvatarURL({ dynamic: true }),
+        iconURL: this.user.displayAvatarURL(),
       });
     interaction.channel.send({ embeds: [embed] });
     this.channels.cache.get(this.config.ErrorLog).send({ embeds: [embed] });

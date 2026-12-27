@@ -41,16 +41,16 @@ module.exports = {
     const embed = new EmbedBuilder()
       .setAuthor({
         name: member.user.tag,
-        iconURL: member.user.displayAvatarURL({ dynamic: true, size: 4096 }),
+        iconURL: member.user.displayAvatarURL({ size: 4096 }),
       })
       .setTimestamp()
       .setColor(member.displayHexColor || client.color)
       .setURL(client.web)
       .setFooter({
         text: `Made by ${client.author}`,
-        iconURL: client.user.displayAvatarURL({ dynamic: true, size: 4096 }),
+        iconURL: client.user.displayAvatarURL({ size: 4096 }),
       })
-      .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 4096 }))
+      .setThumbnail(member.user.displayAvatarURL({ size: 4096 }))
       .addFields([
         {
           name: "User",
@@ -60,7 +60,6 @@ module.exports = {
         **❯ Nickname:** ${nickname}
         **❯ User ID:** ${member.id}
         **❯ Avatar:** [Link to avatar](${member.user.displayAvatarURL({
-          dynamic: true,
           size: 2048,
         })})
         **❯ Time Created:** ${createDateFormatted} \nSince ${created} day${created <= 1 ? "" : "s"} ago

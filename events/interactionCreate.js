@@ -57,7 +57,7 @@ client.on("interactionCreate", async interaction => {
             .setURL(client.web)
             .setAuthor({
               name: interaction.user.tag,
-              iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+              iconURL: interaction.user.displayAvatarURL(),
             })
             .setColor(client.color)
             .setDescription(
@@ -66,7 +66,7 @@ client.on("interactionCreate", async interaction => {
             .setTimestamp()
             .setFooter({
               text: `Made by ${client.author}`,
-              iconURL: client.user.displayAvatarURL({ dynamic: true }),
+              iconURL: client.user.displayAvatarURL(),
             }),
         ],
       });

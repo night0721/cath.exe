@@ -9,13 +9,13 @@ module.exports = {
     const embed = new EmbedBuilder()
       .setFooter({
         text: `Made by ${client.author}`,
-        iconURL: client.user.displayAvatarURL({ dynamic: true }),
+        iconURL: client.user.displayAvatarURL(),
       })
       .setColor(client.color)
       .setTimestamp()
       .setAuthor({
         name: interaction.user.tag,
-        iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+        iconURL: interaction.user.displayAvatarURL(),
       })
       .setTitle(`Support/Invite`)
       .setThumbnail(

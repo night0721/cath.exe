@@ -53,7 +53,7 @@ module.exports = {
       .setColor("Red")
       .setFooter({
         text: `Made by ${client.author}`,
-        iconURL: client.user.displayAvatarURL({ dynamic: true }),
+        iconURL: client.user.displayAvatarURL(),
       })
       .setTimestamp();
     let fields = [];

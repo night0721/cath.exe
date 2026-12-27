@@ -37,7 +37,7 @@ module.exports = {
       ])
       .setFooter({
         text: `Made by ${client.author}`,
-        iconURL: client.user.displayAvatarURL({ dynamic: true }),
+        iconURL: client.user.displayAvatarURL(),
       })
       .setTimestamp();
     interaction.followUp({ embeds: [embed] });

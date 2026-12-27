@@ -22,7 +22,7 @@ module.exports = {
           )
           .setFooter({
             text: `Made by ${client.author}`,
-            iconURL: client.user.displayAvatarURL({ dynamic: true }),
+            iconURL: client.user.displayAvatarURL(),
           })
           .setTimestamp()
           .setColor("Green"),
@@ -33,7 +33,7 @@ module.exports = {
         new EmbedBuilder()
           .setAuthor({
             name: interaction.user.tag,
-            iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+            iconURL: interaction.user.displayAvatarURL(),
           })
           .setTitle("New Bug")
           .setDescription(args[0])

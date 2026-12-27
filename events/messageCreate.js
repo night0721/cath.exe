@@ -53,11 +53,11 @@ client.on("messageCreate", async message => {
       )
       .setTitle(client.user.username)
 
-      .setThumbnail(client.user.displayAvatarURL({ dynamic: true }))
+      .setThumbnail(client.user.displayAvatarURL())
       .setURL(client.web)
       .setFooter({
         text: `Made by ${client.author}`,
-        iconURL: client.user.displayAvatarURL({ dynamic: true }),
+        iconURL: client.user.displayAvatarURL(),
       })
       .setTimestamp()
       .setColor(client.color);
@@ -128,7 +128,7 @@ client.on("messageCreate", async message => {
         )
         .setFooter({
           text: `Tactical Protection by ${client.author}`,
-          icon_url: client.user.displayAvatarURL({ dynamic: true }),
+          iconURL: client.user.displayAvatarURL(),
         });
       message.channel.send({
         embeds: [_],
@@ -163,7 +163,7 @@ client.on("messageCreate", async message => {
         `Please enable **Use Application Commands** in the channel settings to get access to slash commands, we have discontinued message commands\n\nUse \`/help\` to see more info`
       )
       .setColor(client.color)
-      .setThumbnail(message.guild.iconURL({ dynamic: true }))
+      .setThumbnail(message.guild.iconURL())
       .addFields(
         {
           name: ":link: **Invite Me**",
@@ -199,7 +199,7 @@ client.on("messageCreate", async message => {
       .setURL(client.web)
       .setFooter({
         text: `Requested by ${message.author.tag}`,
-        iconURL: message.author.displayAvatarURL({ dynamic: true }),
+        iconURL: message.author.displayAvatarURL(),
       })
       .setThumbnail(
         "https://raw.githubusercontent.com/night0721/cath.exe/main/util/assets/images/nyx_logo_transparent.webp"
@@ -236,7 +236,7 @@ client.on("messageCreate", async message => {
             .setColor(client.color)
             .setAuthor({
               name: message.author.tag,
-              iconURL: message.author.displayAvatarURL({ dynamic: true }),
+              iconURL: message.author.displayAvatarURL(),
             }),
         ],
       });

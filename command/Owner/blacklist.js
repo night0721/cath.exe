@@ -42,7 +42,7 @@ module.exports = {
         .setColor(client.color)
         .setFooter({
           text: `Made by ${client.author}`,
-          iconURL: client.user.displayAvatarURL({ dynamic: true }),
+          iconURL: client.user.displayAvatarURL(),
         })
         .setTimestamp();
       interaction.followUp({ embeds: [embed] });
@@ -57,7 +57,7 @@ module.exports = {
         .setColor(client.color)
         .setFooter({
           text: `Made by ${client.author}`,
-          iconURL: client.user.displayAvatarURL({ dynamic: true }),
+          iconURL: client.user.displayAvatarURL(),
         })
         .setTimestamp();
       interaction.followUp({ embeds: [embed] });

@@ -701,7 +701,7 @@ module.exports = {
         .setImage(data.imageUrl ? data.imageUrl : null)
         .setFooter({
           text: `Builds Aggregated by ${client.author}`,
-          iconURL: client.user.displayAvatarURL({ dynamic: true }),
+          iconURL: client.user.displayAvatarURL(),
         })
         .setTimestamp()
         .addFields(

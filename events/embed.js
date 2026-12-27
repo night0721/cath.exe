@@ -13,7 +13,7 @@ client.on("guildMemberAdd", async member => {
           `<:join:897246825122254848> Hello ${member}, Welcome to NYX's Support Server!`
         )
         .setThumbnail(
-          member.user.displayAvatarURL({ dynamic: true, size: 512 })
+          member.user.displayAvatarURL({ size: 512 })
         )
         .addFields(
           {
@@ -44,7 +44,7 @@ client.on("guildMemberAdd", async member => {
         )
         .setFooter({
           text: `${member.user.tag} joined the server!`,
-          iconURL: member.user.displayAvatarURL({ dynamic: true }),
+          iconURL: member.user.displayAvatarURL(),
         })
         .setColor(client.color)
         .setTimestamp(),
@@ -62,11 +62,11 @@ client.on("guildMemberRemove", async member => {
         .setTitle(
           `<:leave:897246828045680640> ${member.user.username} can't handle being cool! `
         )
-        .setThumbnail(member.guild.iconURL({ dynamic: true }))
+        .setThumbnail(member.guild.iconURL())
         .setDescription(`We now only have ${member.guild.memberCount} members`)
         .setFooter({
           text: `${member.user.tag} left the server!`,
-          iconURL: member.user.displayAvatarURL({ dynamic: true }),
+          iconURL: member.user.displayAvatarURL(),
         })
         .setColor(client.color)
         .setTimestamp(),

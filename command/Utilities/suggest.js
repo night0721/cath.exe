@@ -17,7 +17,7 @@ module.exports = {
         new EmbedBuilder()
           .setAuthor({
             name: interaction.user.tag,
-            iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+            iconURL: interaction.user.displayAvatarURL(),
           })
           .setTitle("New Suggestion")
           .setDescription(args[0])
@@ -35,7 +35,7 @@ module.exports = {
           .setColor("Green")
           .setFooter({
             text: `Made by ${client.author}`,
-            iconURL: client.user.displayAvatarURL({ dynamic: true }),
+            iconURL: client.user.displayAvatarURL(),
           })
           .setTimestamp(),
       ],

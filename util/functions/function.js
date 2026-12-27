@@ -475,7 +475,7 @@ function tips(interaction, client) {
           .setDescription(`**💡 Did you know**\n${rTip}`)
           .setFooter({
             text: `Made by ${client.author}`,
-            iconURL: client.user.displayAvatarURL({ dynamic: true }),
+            iconURL: client.user.displayAvatarURL(),
           })
           .setTimestamp()
           .setURL(client.web),

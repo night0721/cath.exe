@@ -92,7 +92,7 @@ module.exports = {
         )
         .setFooter({
           text: `Requested by ${interaction.user.tag}`,
-          iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+          iconURL: interaction.user.displayAvatarURL(),
         });
       const components = state => [
         new ActionRowBuilder().addComponents(
@@ -191,7 +191,7 @@ module.exports = {
         embed
           .setFooter({
             text: `Requested by ${interaction.user.tag}`,
-            iconURL: interaction.user.displayAvatarURL({ dynamic: true }),
+            iconURL: interaction.user.displayAvatarURL(),
           })
           .setTimestamp()
           .addFields(fields)
