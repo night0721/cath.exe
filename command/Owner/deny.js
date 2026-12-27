@@ -29,10 +29,10 @@ module.exports = {
       const suggestEmbed = await suggestionChannel.messages.fetch(MessageID);
       const data = suggestEmbed.embeds[0];
       const denyEmbed = new EmbedBuilder()
-        .setAuthor(data.author.name, data.author.iconURL)
+        .setAuthor({ name: data.author.name, iconURL: data.author.iconURL })
         .setDescription(data.description)
         .setColor("Red")
-        .addField("**Status(DENIED)**", denyQuery);
+        .addFields({ name: "**Status(DENIED)**", value: denyQuery });
       suggestEmbed.edit({ embeds: [denyEmbed] });
       const user = await client.users.cache.find(
         u => u.tag === data.author.name

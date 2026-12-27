@@ -30,10 +30,10 @@ module.exports = {
       const suggestEmbed = await suggestionChannel.messages.fetch(MessageID);
       const data = suggestEmbed.embeds[0];
       const acceptEmbed = new EmbedBuilder()
-        .setAuthor(data.author.name, data.author.iconURL)
+        .setAuthor({ name: data.author.name, iconURL: data.author.iconURL })
         .setDescription(data.description)
         .setColor("Green")
-        .addField("**Status(ACCEPTED)**", acceptQuery);
+        .addFields({ name: "**Status(ACCEPTED)**", value: acceptQuery });
       suggestEmbed.edit({ embeds: [acceptEmbed] });
       const user = await client.users.cache.find(
         u => u.tag === data.author.name
