@@ -3,7 +3,7 @@ module.exports = {
   description: "Calculate reload time for shotgun",
   options: [
     {
-      type: 7,
+      type: 3,
       name: "gun",
       description: "Gun name",
       required: true,
