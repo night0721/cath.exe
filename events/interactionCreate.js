@@ -148,6 +148,11 @@ client.on("interactionCreate", async interaction => {
     await interaction.deferReply({ ephemeral: false }).catch(() => {});
     const ownercmd = client.hide.get(interaction.commandName);
     if (!ownercmd) return;
+    if (!client.owners.includes(interaction.user.id)) {
+      return interaction.followUp({
+        content: "Only the bot owners can use this command",
+      });
+    }
     const args = [];
     for (const option of interaction.options.data) {
       if (option.type === 1) {
