@@ -1,4 +1,4 @@
-const { ApplicationCommandType } = require("discord.js");
+const { ApplicationCommandType, InteractionContextType } = require("discord.js");
 const fs = require("fs");
 const contextMenus = [
   ApplicationCommandType.Message,
@@ -21,6 +21,7 @@ module.exports = async client => {
         }
         if (contextMenus.includes(file.type)) delete file.description;
         if (file.UserPerms) file.defaultMemberPermissions = file.UserPerms;
+        file.contexts = [InteractionContextType.Guild];
         cmds.push(file);
       });
     }

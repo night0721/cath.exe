@@ -3,6 +3,7 @@ const cooldown = require("../models/cooldown");
 const utils = require("../util/functions/function");
 const { EmbedBuilder } = require("discord.js");
 client.on("interactionCreate", async interaction => {
+  if (!interaction.guild) return;
   if (interaction.isCommand()) {
     await interaction.deferReply({ ephemeral: false }).catch(() => {});
     const cmd = client.slashCommands.get(interaction.commandName);
@@ -142,6 +143,7 @@ client.on("interactionCreate", async interaction => {
   }
 });
 client.on("interactionCreate", async interaction => {
+  if (!interaction.guild) return;
   if (interaction.isCommand()) {
     await interaction.deferReply({ ephemeral: false }).catch(() => {});
     const ownercmd = client.hide.get(interaction.commandName);
