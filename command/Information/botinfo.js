@@ -19,7 +19,7 @@ module.exports = {
         <:nyx_owner:897418259433943120> Owner ❯ <@452076196419600394> 
         Bot ❯ ${client.user.tag}
         Bot ID ❯ \`${client.user.id}\`
-        Created on ❯ \`${utils.botDate(
+        Created on ❯ \`${utils.parseDate(
           new Date(client.user.createdTimestamp)
         )}\``,
           inline: true,
