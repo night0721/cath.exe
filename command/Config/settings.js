@@ -3,7 +3,7 @@ const fs = require("fs");
 module.exports = {
   name: "settings",
   description: "Configure settings for the server",
-  UserPerms: ["ADMINISTRATOR"],
+  UserPerms: ["Administrator"],
   category: "Config",
   options: [
     {

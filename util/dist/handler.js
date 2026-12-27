@@ -1,4 +1,9 @@
+const { ApplicationCommandType } = require("discord.js");
 const fs = require("fs");
+const contextMenus = [
+  ApplicationCommandType.Message,
+  ApplicationCommandType.User,
+];
 const cmds = [];
 const ownercmds = [];
 module.exports = async client => {
@@ -14,8 +19,8 @@ module.exports = async client => {
           const properties = { directory, ...file };
           client.slashCommands.set(file.name, properties);
         }
-        if (["MESSAGE", "USER"].includes(file.type)) delete file.description;
-        if (file.UserPerms) file.defaultPermission = false;
+        if (contextMenus.includes(file.type)) delete file.description;
+        if (file.UserPerms) file.defaultMemberPermissions = file.UserPerms;
         cmds.push(file);
       });
     }
@@ -23,8 +28,8 @@ module.exports = async client => {
   fs.readdirSync("./command/Owner").forEach(f => {
     const file = require(`${process.cwd()}/command/Owner/${f}`);
     client.hide.set(file.name, file);
-    if (["MESSAGE", "USER"].includes(file.type)) delete file.description;
-    if (file.UserPerms) file.defaultPermission = false;
+    if (contextMenus.includes(file.type)) delete file.description;
+    if (file.UserPerms) file.defaultMemberPermissions = file.UserPerms;
     ownercmds.push(file);
   });
   client.on("ready", async () => {
