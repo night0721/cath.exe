@@ -1,3 +1,4 @@
+const { EmbedBuilder } = require("discord.js");
 module.exports = {
   name: "blacklist",
   category: "Owner",
@@ -35,7 +36,7 @@ module.exports = {
           "<a:nyx_checkmark:897240322411724841> Successfully Blacklisted"
         )
         .setDescription(
-          `**User:** ${user.user.tag} \`(${user.id})\`\n**Reason:** ${reason} \n**Blacklisted by:** ${interaction.member}`
+          `**User:** ${user.tag} \`(${user.id})\`\n**Reason:** ${reason} \n**Blacklisted by:** ${interaction.member}`
         )
         .setURL(client.web)
         .setColor(client.color)
@@ -50,7 +51,7 @@ module.exports = {
       const embed = new EmbedBuilder()
         .setTitle("<a:nyx_checkmark:897240322411724841> Removed From Blacklist")
         .setDescription(
-          `**User:** ${user.user.tag} \`(${user.id})\`\n**Reason:** ${reason} \n**Whitelisted by:** ${interaction.member}`
+          `**User:** ${user.tag} \`(${user.id})\`\n**Reason:** ${reason} \n**Whitelisted by:** ${interaction.member}`
         )
         .setURL(client.web)
         .setColor(client.color)
