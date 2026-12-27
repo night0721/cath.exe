@@ -88,44 +88,43 @@ client.on("interactionCreate", async interaction => {
     if (cmd.timeout) {
       const current_time = Date.now();
       const cooldown_amount = cmd.timeout;
-      cooldown.findOne(
-        { User: interaction.user.id, CMD: cmd.name },
-        async (er, d) => {
-          if (d) {
-            const expiration_time = d.Time + cooldown_amount;
-            if (current_time < expiration_time) {
-              if (data.Guild.Tips) utils.tips(interaction, client);
-              utils.cooldown(d.Time, cooldown_amount, interaction);
-            } else {
-              if (data.Guild.Tips) utils.tips(interaction, client);
-              await cooldown.findOneAndUpdate(
-                { User: interaction.user.id, CMD: cmd.name },
-                { Time: current_time }
-              );
-              cmd
-                .run(client, interaction, args, utils, data)
-                .catch(e => sendE(e, interaction));
-              client.channels.cache.get(client.config.CMDLog).send({
-                content: `\`${interaction.user.tag}(${interaction.user.id})\`\n has used \n**${cmd.name}**\n command in \n\`${interaction.guild.name}(${interaction.guild.id})\``,
-              });
-            }
-          } else {
-            if (data.Guild.Tips) utils.tips(interaction, client);
-            cmd
-              .run(client, interaction, args, utils, data)
-              .catch(e => sendE(e, interaction));
-            client.channels.cache.get(client.config.CMDLog).send({
-              content: `\`${interaction.user.tag}(${interaction.user.id})\`\n has used \n**${cmd.name}**\n command in \n\`${interaction.guild.name}(${interaction.guild.id})\``,
-            });
-            new cooldown({
-              User: interaction.user.id,
-              CMD: cmd.name,
-              Time: current_time,
-              Cooldown: cmd.timeout,
-            }).save();
-          }
+      const d = await cooldown.findOne({
+        User: interaction.user.id,
+        CMD: cmd.name,
+      });
+      if (d) {
+        const expiration_time = d.Time + cooldown_amount;
+        if (current_time < expiration_time) {
+          if (data.Guild.Tips) utils.tips(interaction, client);
+          utils.cooldown(d.Time, cooldown_amount, interaction);
+        } else {
+          if (data.Guild.Tips) utils.tips(interaction, client);
+          await cooldown.findOneAndUpdate(
+            { User: interaction.user.id, CMD: cmd.name },
+            { Time: current_time }
+          );
+          cmd
+            .run(client, interaction, args, utils, data)
+            .catch(e => sendE(e, interaction));
+          client.channels.cache.get(client.config.CMDLog).send({
+            content: `\`${interaction.user.tag}(${interaction.user.id})\`\n has used \n**${cmd.name}**\n command in \n\`${interaction.guild.name}(${interaction.guild.id})\``,
+          });
         }
-      );
+      } else {
+        if (data.Guild.Tips) utils.tips(interaction, client);
+        cmd
+          .run(client, interaction, args, utils, data)
+          .catch(e => sendE(e, interaction));
+        client.channels.cache.get(client.config.CMDLog).send({
+          content: `\`${interaction.user.tag}(${interaction.user.id})\`\n has used \n**${cmd.name}**\n command in \n\`${interaction.guild.name}(${interaction.guild.id})\``,
+        });
+        new cooldown({
+          User: interaction.user.id,
+          CMD: cmd.name,
+          Time: current_time,
+          Cooldown: cmd.timeout,
+        }).save();
+      }
     } else {
       if (data.Guild.Tips) utils.tips(interaction, client);
       cmd

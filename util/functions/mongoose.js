@@ -230,22 +230,18 @@ module.exports = {
    */
   async pushGuild(User, ID, method) {
     if (!method) return new Error("Method?");
-    u.findOne({ User: User }, async (err, data) => {
-      if (err) throw err;
-      if (!data) return new Error("User not found");
-      if (method === "push") {
-        await data.PremiumServers.push(ID);
-        await data.save().catch(error => console.log(error));
-        data.save();
-      }
-      if (method === "splice") {
-        const index = data.PremiumServers.indexOf(ID);
-        data.PremiumServers.splice(index, 1);
-        data.save();
-      }
-      cache.clear();
-      return { User };
-    });
+    const data = await u.findOne({ User: User });
+    if (!data) return new Error("User not found");
+    if (method === "push") {
+      data.PremiumServers.push(ID);
+    }
+    if (method === "splice") {
+      const index = data.PremiumServers.indexOf(ID);
+      data.PremiumServers.splice(index, 1);
+    }
+    await data.save().catch(error => console.log(error));
+    cache.clear();
+    return { User };
   },
   /**
    * @param {String} ID - Guild ID
