@@ -12,9 +12,6 @@ RUN npm install
 # Copy the app code
 COPY . .
 
-# Build the project
-RUN npm run all
-
 # Expose ports
 # EXPOSE 8080
 
