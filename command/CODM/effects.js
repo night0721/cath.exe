@@ -18,9 +18,10 @@ module.exports = {
     },
   ],
   run: async (client, interaction, args) => {
+    hasError = false;
     const repEmb = attachments(args[0].replace("\n", " "));
     if (hasError) {
-      interaction.followUp({ embeds: [repEmb] });
+      interaction.followUp({ content: repEmb });
     } else {
       interaction.followUp({ embeds: [repEmb] });
     }
